@@ -175,7 +175,9 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, rgba(183, 198, 154, 0.4), #b7c69a, #e9eadf);
-      animation: loadProgress 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-progress-bar.running {
+      animation: loadProgress 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes squircleMorphIn {
       0% { transform: scale(0.65) rotate(-14deg); border-radius: 50%; filter: blur(18px) brightness(0.4); opacity: 0; }
@@ -296,8 +298,11 @@
       <p class="intro-title mt-10 font-serif text-2xl sm:text-3xl tracking-wide text-studio-paper">Rajat Tattoo</p>
       <p class="intro-sub mt-2 text-[10px] tracking-[0.38em] uppercase text-studio-sage">Art that stays with you</p>
       <div class="intro-progress-track" aria-hidden="true">
-        <div class="intro-progress-bar"></div>
+        <div id="introProgressBar" class="intro-progress-bar"></div>
       </div>
+      <p id="enterPrompt" class="hidden mt-5 text-[10px] tracking-[0.28em] uppercase text-studio-sage/90 animate-pulse">
+        Tap anywhere to enter studio
+      </p>
     </div>
   </div>
 
@@ -783,21 +788,22 @@
     (function () {
       const intro = document.getElementById('introOverlay');
       const startupAudio = document.getElementById('startupAudio');
-      let startupPlayed = false;
+      const introProgressBar = document.getElementById('introProgressBar');
+      const enterPrompt = document.getElementById('enterPrompt');
+      let sequenceStarted = false;
       let introEnded = false;
 
-      function startIntroMusic() {
-        if (!startupAudio || startupPlayed || introEnded) return;
+      // Convert base64 data URI to Blob URL for reliable iOS Safari & Android Chrome playback
+      if (startupAudio && startupAudio.src && startupAudio.src.startsWith('data:audio')) {
         try {
-          startupAudio.currentTime = 0;
-          startupAudio.volume = 0.85;
-          const p = startupAudio.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => { startupPlayed = true; }).catch(() => {});
-          } else {
-            startupPlayed = true;
-          }
-        } catch (err) {}
+          const parts = startupAudio.src.split(',');
+          const byteStr = atob(parts[1]);
+          const bytes = new Uint8Array(byteStr.length);
+          for (let i = 0; i < byteStr.length; i++) bytes[i] = byteStr.charCodeAt(i);
+          const blob = new Blob([bytes], { type: 'audio/mpeg' });
+          startupAudio.src = URL.createObjectURL(blob);
+          startupAudio.load();
+        } catch (e) {}
       }
 
       function stopIntroMusic() {
@@ -809,25 +815,54 @@
         } catch (err) {}
       }
 
-      // Play immediately while the logo loading overlay is active
-      startIntroMusic();
-
-      // Silent fallback if browser blocks unmuted autoplay until first tap during loading
-      function handleFirstGesture() {
-        if (!startupPlayed && !introEnded) {
-          startIntroMusic();
-        }
-        document.removeEventListener('pointerdown', handleFirstGesture);
-        document.removeEventListener('keydown', handleFirstGesture);
+      function beginRevealCountdown() {
+        if (sequenceStarted) return;
+        sequenceStarted = true;
+        if (enterPrompt) enterPrompt.classList.add('hidden');
+        if (introProgressBar) introProgressBar.classList.add('running');
+        setTimeout(() => {
+          intro.classList.add('hide');
+          stopIntroMusic();
+        }, 5000);
       }
-      document.addEventListener('pointerdown', handleFirstGesture, { once: true });
-      document.addEventListener('keydown', handleFirstGesture, { once: true });
 
-      // Stop music as soon as the loading screen hides and the website content reveals
-      setTimeout(() => {
-        intro.classList.add('hide');
-        stopIntroMusic();
-      }, 5000);
+      function tryStartIntro(fromUserGesture) {
+        if (!startupAudio || sequenceStarted || introEnded) return;
+        try {
+          startupAudio.currentTime = 0;
+          startupAudio.volume = 1.0;
+          const p = startupAudio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              beginRevealCountdown();
+            }).catch(() => {
+              if (fromUserGesture) {
+                // Never trap the user on the intro screen if audio is blocked by device/WebView
+                beginRevealCountdown();
+              } else if (enterPrompt) {
+                enterPrompt.classList.remove('hidden');
+              }
+            });
+          } else {
+            beginRevealCountdown();
+          }
+        } catch (err) {
+          beginRevealCountdown();
+        }
+      }
+
+      // Attempt immediate playback on load
+      tryStartIntro(false);
+
+      // Mobile browsers (iOS Safari / Android Chrome) require 'touchend' or 'click' (not pointerdown) to unlock audio
+      function handleUserUnlock(e) {
+        if (sequenceStarted || introEnded) return;
+        tryStartIntro(true);
+      }
+      intro.style.cursor = 'pointer';
+      intro.addEventListener('touchend', handleUserUnlock, { passive: true });
+      intro.addEventListener('click', handleUserUnlock);
+      document.addEventListener('keydown', handleUserUnlock);
 
       document.getElementById('year').textContent = new Date().getFullYear();
 
