@@ -252,6 +252,9 @@
       </div>
       <p class="intro-title mt-8 font-serif text-2xl sm:text-3xl tracking-wide text-studio-paper">Rajat Tattoo</p>
       <p class="intro-sub mt-2 text-[10px] tracking-[0.38em] uppercase text-studio-sage">Art that stays with you</p>
+      <button id="introSoundBtn" type="button" class="mt-6 hidden items-center gap-2 px-4 py-2 rounded-full border border-studio-sage/40 bg-white/5 text-[10px] font-semibold tracking-[0.18em] uppercase text-studio-sage hover:bg-studio-sage hover:text-[#141710] transition">
+        <span>🔊</span> Tap for Studio Sound
+      </button>
     </div>
   </div>
 
@@ -272,6 +275,9 @@
           <a href="#services" class="hover:text-studio-sage transition whitespace-nowrap">Tattoo Removal</a>
           <a href="#visit" class="hover:text-studio-sage transition whitespace-nowrap">Find Us</a>
           <a href="https://www.instagram.com/rajat_tattoos/" target="_blank" rel="noopener" class="text-studio-sage hover:text-studio-sageHover transition whitespace-nowrap">Instagram ↗</a>
+          <button id="soundToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 hover:border-studio-sage text-[10px] font-semibold tracking-[0.14em] uppercase text-studio-paper transition whitespace-nowrap" title="Replay studio intro sound">
+            <span id="soundIcon">🔊</span><span>Intro</span>
+          </button>
         </nav>
 
         <button id="menuBtn" type="button" class="md:hidden inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-white/20 text-[11px] font-semibold tracking-[0.16em] uppercase text-studio-paper hover:border-studio-sage transition" aria-expanded="false" aria-controls="mobileNav">
@@ -307,9 +313,12 @@
             <p class="mt-7 max-w-lg text-sm sm:text-base leading-relaxed text-[#cfd3c4]">
               Every mark has a meaning. Step into Rajat Tattoo Studio and turn your idea into art that stays with you — or consult with us for safe tattoo removal and cover-ups.
             </p>
-            <div class="mt-8 flex flex-wrap items-center gap-4">
-              <a href="tel:+919595915215" class="inline-flex items-center gap-3 bg-studio-sage hover:bg-studio-sageHover text-[#141710] font-bold text-[11px] tracking-[0.16em] uppercase px-6 py-4 rounded-xl transition transform hover:-translate-y-0.5">
-                Call the Studio <span>↗</span>
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="https://wa.me/919595915215?text=Hi%20Rajat%20Tattoo%20Studio%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 bg-studio-sage hover:bg-studio-sageHover text-[#141710] font-bold text-[11px] tracking-[0.16em] uppercase px-6 py-4 rounded-xl transition transform hover:-translate-y-0.5">
+                Book on WhatsApp <span>↗</span>
+              </a>
+              <a href="tel:+919595915215" class="inline-flex items-center gap-2 px-5 py-4 rounded-xl border border-white/20 hover:border-studio-sage text-[11px] font-semibold tracking-[0.16em] uppercase text-studio-paper transition">
+                Call Studio
               </a>
               <a href="#suggestions" class="inline-flex items-center gap-2 px-5 py-4 rounded-xl border border-white/20 hover:border-studio-sage text-[11px] font-semibold tracking-[0.16em] uppercase text-studio-paper transition">
                 Browse Suggestions
@@ -639,14 +648,17 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button type="submit" class="inline-flex items-center gap-2 bg-studio-sage hover:bg-studio-sageHover text-[#141710] font-bold text-[11px] tracking-[0.15em] uppercase px-5 py-3.5 rounded-xl transition">
+                <button id="whatsappEnquiryBtn" type="button" class="inline-flex items-center gap-2 bg-studio-sage hover:bg-studio-sageHover text-[#141710] font-bold text-[11px] tracking-[0.15em] uppercase px-5 py-3.5 rounded-xl transition">
+                  Send Appointment on WhatsApp ↗
+                </button>
+                <button type="submit" class="inline-flex items-center gap-2 border border-white/20 hover:border-studio-sage text-studio-paper font-semibold text-[11px] tracking-[0.15em] uppercase px-5 py-3.5 rounded-xl transition">
                   Copy Enquiry Message
                 </button>
                 <a href="tel:+919595915215" class="inline-flex items-center gap-2 border border-white/20 hover:border-studio-sage text-studio-paper font-semibold text-[11px] tracking-[0.15em] uppercase px-5 py-3.5 rounded-xl transition">
                   Call 095959 15215 ↗
                 </a>
                 <a href="https://www.instagram.com/rajat_tattoos/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.15em] uppercase text-studio-sage hover:underline px-2 py-2">
-                  Message on Instagram ↗
+                  Instagram ↗
                 </a>
               </div>
             </form>
@@ -703,6 +715,10 @@
       <strong class="font-serif text-2xl">Get in touch.</strong>
       <button id="closePanel" type="button" class="text-2xl leading-none text-[#171912] hover:opacity-70" aria-label="Close contact panel">×</button>
     </div>
+    <a class="flex gap-3 py-3 border-t border-black/10 text-xs hover:text-[#4e5f37]" href="https://wa.me/919595915215?text=Hi%20Rajat%20Tattoo%20Studio%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+      <span>💬</span>
+      <span><b class="block text-[9px] tracking-[0.14em] uppercase text-[#5c6d45]">WhatsApp Appointment</b>+91 95959 15215</span>
+    </a>
     <a class="flex gap-3 py-3 border-t border-black/10 text-xs hover:text-[#4e5f37]" href="tel:+919595915215">
       <span>☎</span>
       <span><b class="block text-[9px] tracking-[0.14em] uppercase text-[#5c6d45]">Call / Enquire</b>095959 15215</span>
@@ -723,9 +739,124 @@
   <script>
     (function () {
       const intro = document.getElementById('introOverlay');
+      const introSoundBtn = document.getElementById('introSoundBtn');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+
+      // Synthesize a warm, moody 2.6-second studio intro chord via Web Audio API
+      let audioCtx = null;
+      let startupPlayed = false;
+
+      function playStudioStartupMusic(forceReplay) {
+        if (startupPlayed && !forceReplay) return true;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          if (!audioCtx) audioCtx = new AudioCtx();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          if (audioCtx.state === 'suspended' && !forceReplay) {
+            return false;
+          }
+
+          startupPlayed = true;
+          if (introSoundBtn) introSoundBtn.classList.add('hidden');
+          const now = audioCtx.currentTime;
+          const duration = 2.6;
+
+          const master = audioCtx.createGain();
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.exponentialRampToValueAtTime(0.22, now + 0.35);
+          master.gain.setValueAtTime(0.2, now + 1.2);
+          master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, now);
+          filter.frequency.exponentialRampToValueAtTime(1900, now + 0.9);
+          filter.frequency.exponentialRampToValueAtTime(650, now + duration);
+
+          filter.connect(master);
+          master.connect(audioCtx.destination);
+
+          // Warm Em9 studio pad (E2, B2, G3, F#4, B4)
+          const padFreqs = [
+            { f: 82.41, type: 'triangle', vol: 0.38, delay: 0.0 },
+            { f: 123.47, type: 'sine', vol: 0.28, delay: 0.05 },
+            { f: 196.00, type: 'triangle', vol: 0.22, delay: 0.12 },
+            { f: 369.99, type: 'sine', vol: 0.14, delay: 0.25 },
+            { f: 493.88, type: 'sine', vol: 0.11, delay: 0.42 }
+          ];
+
+          padFreqs.forEach((n) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = n.type;
+            osc.frequency.setValueAtTime(n.f, now + n.delay);
+            g.gain.setValueAtTime(0.0001, now + n.delay);
+            g.gain.exponentialRampToValueAtTime(n.vol, now + n.delay + 0.35);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(g);
+            g.connect(filter);
+            osc.start(now + n.delay);
+            osc.stop(now + duration + 0.05);
+          });
+
+          // Subtle studio chime accent at 0.55s
+          const chime = audioCtx.createOscillator();
+          const chimeGain = audioCtx.createGain();
+          chime.type = 'sine';
+          chime.frequency.setValueAtTime(659.25, now + 0.55);
+          chimeGain.gain.setValueAtTime(0.0001, now + 0.55);
+          chimeGain.gain.exponentialRampToValueAtTime(0.09, now + 0.62);
+          chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+          chime.connect(chimeGain);
+          chimeGain.connect(master);
+          chime.start(now + 0.55);
+          chime.stop(now + 2.35);
+
+          if (soundIcon) {
+            soundIcon.textContent = '🎶';
+            setTimeout(() => { soundIcon.textContent = '🔊'; }, 2600);
+          }
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
       window.addEventListener('load', () => {
-        setTimeout(() => intro.classList.add('hide'), 1900);
+        const played = playStudioStartupMusic(false);
+        if (!played && introSoundBtn) {
+          introSoundBtn.classList.remove('hidden');
+          introSoundBtn.classList.add('inline-flex');
+        }
+        setTimeout(() => intro.classList.add('hide'), 2200);
       });
+
+      // Fallback: play startup music on first user gesture if browser blocked autoplay
+      function handleFirstGesture() {
+        if (!startupPlayed) {
+          playStudioStartupMusic(false);
+        }
+        document.removeEventListener('pointerdown', handleFirstGesture);
+        document.removeEventListener('keydown', handleFirstGesture);
+      }
+      document.addEventListener('pointerdown', handleFirstGesture, { once: true });
+      document.addEventListener('keydown', handleFirstGesture, { once: true });
+
+      if (introSoundBtn) {
+        introSoundBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playStudioStartupMusic(true);
+        });
+      }
+      if (soundToggleBtn) {
+        soundToggleBtn.addEventListener('click', () => {
+          playStudioStartupMusic(true);
+        });
+      }
 
       document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -834,6 +965,19 @@
           document.getElementById('visit').scrollIntoView({ behavior: 'smooth' });
           enqNotes.focus();
         });
+      });
+
+      // Build enquiry message & open WhatsApp
+      function buildEnquiryMessage() {
+        const name = enqName.value.trim() || 'Guest';
+        const service = enqService.value;
+        const notes = enqNotes.value.trim() || 'Would like to book an appointment.';
+        return `Hi Rajat Tattoo Studio, I'm ${name}. Service: ${service}. Details: ${notes}`;
+      }
+
+      document.getElementById('whatsappEnquiryBtn').addEventListener('click', () => {
+        const msg = encodeURIComponent(buildEnquiryMessage());
+        window.open(`https://wa.me/919595915215?text=${msg}`, '_blank', 'noopener,noreferrer');
       });
 
       // Copy Enquiry Form
